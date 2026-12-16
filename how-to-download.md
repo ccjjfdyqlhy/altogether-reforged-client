@@ -5,13 +5,14 @@
 
 ---
 
-## 一、下载（3 个文件）
+## 一、下载
 
 | 文件 | 大小 | 说明 |
 |---|---|---|
 | `Altogether-reForged-Client.zip.part1` | 1.60 GB | 第 1 卷 |
 | `Altogether-reForged-Client.zip.part2` | 1.53 GB | 第 2 卷 |
-| `merge-parts.bat` | 2 KB | 合并脚本 |
+| `merge-parts.bat` | 3 KB | 合并脚本 |
+| `install.bat` | 3 KB | 安装脚本（备用，正常解压包里自带） |
 
 > 之所以分两卷：GitHub Release 单个附件上限为 2 GiB，而整合包压缩后有 3.13 GB。
 
@@ -50,7 +51,7 @@ https://github.com/ccjjfdyqlhy/altogether-reforged-client/releases/download/v1.0
 脚本会：
 
 1. 把两卷拼成完整的 `Altogether-reForged-Client.zip`
-2. 校验体积（应为 3133036584 字节）与 SHA256
+2. 校验体积与 SHA256
 3. 提示成功
 
 ### 不想用 .bat 的话
@@ -65,16 +66,28 @@ copy /b Altogether-reForged-Client.zip.part1+Altogether-reForged-Client.zip.part
 
 ### 校验用的 SHA256
 
+当前版本（**推荐**，包内 `安装.bat` 已修好换行符，Windows 上双击可用）：
+
+```
+593514a95422aecbcc148714ba62c6b9310fe5556c356d0c47f601e2bd38a850
+```
+
+旧版本（**不要用**，包内 `安装.bat` 是 Unix 换行符，在 Windows 上双击会报错）：
+
 ```
 a5c41d11560a2d347cd6f4143b312453f999d781c8e60590c30efded75950104
 ```
+
+体积：当前版本 `3133036612` 字节，旧版本 `3133036584` 字节。
+
+> 如果你手上已经是旧的两卷，**不用重新下载 3 GB**：合并脚本会认旧版本并通过校验，然后只要另外下 3 KB 的 `install.bat`，把它复制覆盖到解压出来的文件夹里即可。
 
 ---
 
 ## 三、安装
 
 1. 把合并出来的 `Altogether-reForged-Client.zip` **完整解压**。
-2. 双击里面的 **`安装.bat`**。
+2. 双击里面的 **`安装.bat`**（若用的是旧包，请用上面说的 `install.bat` 覆盖它）。
 3. 脚本会建好 PrismLauncher 实例、复制 1.5 GB 整合包、并启动启动器。
 4. 在 PrismLauncher 里添加/登录 Minecraft 账号（离线账号也行）→ 选中 `Altogether reForged` 实例 → 点启动。
 5. 首次启动会下载 Minecraft 与 Forge，需要几分钟。
