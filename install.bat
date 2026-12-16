@@ -46,26 +46,20 @@ mkdir "%MCDIR%" >nul 2>&1
 
 echo [2/4] Writing instance configuration ...
 rem  PrismLauncher reads instance.cfg as a flat key=value file (no [group] header)
-> "%INST%\instance.cfg" (
-    echo ConfigVersion=1.3
-    echo InstanceType=OneSix
-    echo iconKey=default
-    echo name=Altogether reForged
-)
-if exist "%JAVAW%" (
-    >> "%INST%\instance.cfg" echo OverrideJavaLocation=true
-    >> "%INST%\instance.cfg" echo JavaPath=%JAVAW%
-)
+> "%INST%\instance.cfg" echo ConfigVersion=1.3
+>> "%INST%\instance.cfg" echo InstanceType=OneSix
+>> "%INST%\instance.cfg" echo iconKey=default
+>> "%INST%\instance.cfg" echo name=Altogether reForged
+if exist "%JAVAW%" >> "%INST%\instance.cfg" echo OverrideJavaLocation=true
+if exist "%JAVAW%" >> "%INST%\instance.cfg" echo JavaPath=%JAVAW%
 
-> "%INST%\mmc-pack.json" (
-    echo {
-    echo   "formatVersion": 1,
-    echo   "components": [
-    echo     { "uid": "net.minecraft", "version": "1.20.1", "important": true },
-    echo     { "uid": "net.minecraftforge", "version": "47.3.10" }
-    echo   ]
-    echo }
-)
+> "%INST%\mmc-pack.json" echo {
+>> "%INST%\mmc-pack.json" echo   "formatVersion": 1,
+>> "%INST%\mmc-pack.json" echo   "components": [
+>> "%INST%\mmc-pack.json" echo     { "uid": "net.minecraft", "version": "1.20.1", "important": true },
+>> "%INST%\mmc-pack.json" echo     { "uid": "net.minecraftforge", "version": "47.3.10" }
+>> "%INST%\mmc-pack.json" echo   ]
+>> "%INST%\mmc-pack.json" echo }
 
 echo [3/4] Copying modpack files, please wait ...
 robocopy "%PACK%" "%MCDIR%" /E /MT:8 /NFL /NDL /NJH /NP /R:1 /W:1
